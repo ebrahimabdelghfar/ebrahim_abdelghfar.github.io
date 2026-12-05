@@ -17,9 +17,18 @@ const Renderer = {
     },
 
     renderHero(hero, el) {
+        // "0.17 m" -> figure + unit, so the unit can sit a step smaller and the figure can count up.
+        const figure = str => {
+            const m = /^([\d.,]+)(\s*)(.*)$/.exec(str);
+            if (!m) return str;
+            return `<span class="n" data-count="${m[1]}">${m[1]}</span>${m[3] ? `${m[2] ? '&thinsp;' : ''}<span class="u">${m[3]}</span>` : ''}`;
+        };
         const stats = (hero.stats || []).map(s =>
-            `<div class="fact"><dt>${s.number}</dt><dd>${s.label}</dd></div>`
+            `<div class="fact"><dt>${figure(s.number)}</dt><dd>${s.label}</dd></div>`
         ).join('');
+        const name = hero.name.split(' ').map((w, i) =>
+            `<span class="w"><span style="--i:${i}">${w}</span></span>`
+        ).join(' ');
 
         const resume = hero.resumeURL
             ? `<a class="btn btn-primary" href="${hero.resumeURL}" target="_blank" rel="noopener">Download CV</a>`
@@ -30,7 +39,7 @@ const Renderer = {
                 ${hero.photo ? `<img class="hero-photo" src="${hero.photo}" alt="Portrait of ${hero.name}" width="56" height="56">` : ''}
                 <p>${hero.title}<br><span>${hero.location || ''}</span></p>
             </div>
-            <h1 class="hero-name" data-enter>${hero.name}</h1>
+            <h1 class="hero-name">${name}</h1>
             <p class="hero-bio" data-enter>${hero.bio}</p>
             <div class="hero-actions" data-enter>
                 ${resume}
@@ -52,7 +61,7 @@ const Renderer = {
                     <div class="entry-main">
                         <h3>${item.title}</h3>
                         <p class="entry-org">
-                            ${item.logo ? `<img src="${item.logo}" alt="" width="22" height="22" loading="lazy">` : ''}
+                            ${item.logo ? `<img src="${item.logo}" alt="" width="22" height="22" loading="lazy" onerror="this.remove()">` : ''}
                             ${org}
                         </p>
                         ${item.detailsHTML ? `<p class="entry-note">${item.detailsHTML}</p>` : ''}
@@ -66,7 +75,7 @@ const Renderer = {
         el.innerHTML = `<dl class="skills">${skills.map(cat => `
             <div class="skill-row">
                 <dt>${cat.category}</dt>
-                <dd>${cat.items.map(i => i.name).join(', ')}</dd>
+                <dd><ul class="skill-tags">${cat.items.map(i => `<li>${i.name}</li>`).join('')}</ul></dd>
             </div>`).join('')}</dl>`;
     },
 

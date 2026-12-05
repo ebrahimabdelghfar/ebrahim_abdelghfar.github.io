@@ -9,6 +9,42 @@ const Interactions = {
         this.initMenu();
         this.initNavState();
         this.initProjects(projects);
+        this.initReveal();
+        this.initCounters();
+    },
+
+    /** Rows settle in once as they reach the viewport; each batch staggers from zero. */
+    initReveal() {
+        const io = new IntersectionObserver(entries => {
+            entries.filter(e => e.isIntersecting).forEach((e, k) => {
+                e.target.style.setProperty('--i', Math.min(k, 6));
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+            });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        document.querySelectorAll('.entry, .skill-row, .project').forEach(el => {
+            el.dataset.reveal = '';
+            io.observe(el);
+        });
+    },
+
+    /** Hero figures count up once, finishing with the hero's entrance. */
+    initCounters() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ease = t => 1 - Math.pow(1 - t, 3);
+        document.querySelectorAll('[data-count]').forEach(el => {
+            const target = parseFloat(el.dataset.count);
+            const places = (el.dataset.count.split('.')[1] || '').length;
+            if (!isFinite(target)) return;
+            const start = performance.now() + 200, dur = 600;
+            const frame = now => {
+                const t = Math.min(1, Math.max(0, (now - start) / dur));
+                el.textContent = (target * ease(t)).toFixed(places);
+                if (t < 1) requestAnimationFrame(frame);
+                else el.textContent = el.dataset.count;
+            };
+            requestAnimationFrame(frame);
+        });
     },
 
     /** Mark the nav link of the section in the middle of the viewport. */
