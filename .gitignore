@@ -1,6 +1,6 @@
 .claude/
 .agents/
 .vscode/
-skills-lock.json
-.playwright-mcp/
+skills-lock.json.playwright-mcp/
 .hallmark/
+.playwright-mcp/
