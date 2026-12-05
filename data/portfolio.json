@@ -3,12 +3,21 @@
     "name": "Ebrahim Abdelghfar Ebrahim",
     "title": "Robotics Software Engineer",
     "location": "Cairo, Egypt. Open to relocation.",
-    "bio": "I write navigation and control software for mobile robots and autonomous vehicles, and build the simulators that test it before it goes into the field. Most of my work is C++ and Python on Linux, with ROS 2, Nav2, CARLA and Isaac Sim.",
+    "bio": "I have spent about three years writing navigation and control software for mobile robots and autonomous vehicles, and building the simulators that test it before it goes into the field. Most of my work is C++ and Python on Linux, with ROS 2, Nav2, CARLA and Isaac Sim.",
     "photo": "https://i.postimg.cc/7YvXDxZv/testtt.jpg",
     "stats": [
-      { "number": "70%", "label": "less on-site testing after the CARLA SIL pipeline at Micropolis" },
-      { "number": "0.17 m", "label": "localisation error over a ~1 km run on the Nav2 stack I delivered" },
-      { "number": "100 km/h", "label": "stable nonlinear MPC driving on a µ = 0.35 surface" }
+      {
+        "number": "70%",
+        "label": "fewer on-site vehicle test days after the CARLA SIL pipeline at Micropolis"
+      },
+      {
+        "number": "0.17 m",
+        "label": "max localisation error over a ~1 km simulated run on the Nav2 stack I built"
+      },
+      {
+        "number": "100 km/h",
+        "label": "stable nonlinear MPC driving on a µ = 0.35 surface"
+      }
     ],
     "typewriterTexts": [
       "Robotics Software Engineer",
@@ -40,13 +49,13 @@
       "date": "Apr 2026 – Present",
       "side": "left",
       "details": [
-        "Built the software-in-the-loop (SIL) pipeline in CARLA 0.9.16 and Unreal Engine 4.26, with realistic LiDAR, camera and GNSS models and vehicle dynamics. This cut on-site testing by 70%.",
-        "Set up a hardware-in-the-loop (HIL) bench that feeds simulated sensor data to the vehicle in the formats its drivers expect, so the onboard stack runs against the simulator without changes.",
-        "Made a GUI tool on top of CARLA ScenarioRunner so the team can build automated test scenarios visually rather than coding each one.",
-        "Brought UAV-captured dense point clouds into CARLA through custom data pipelines to make the simulated environments more faithful.",
-        "Adapted NVIDIA Cosmos-Drive-Dreams to generate synthetic training data from CARLA scenes, helping the perception stack close the sim-to-real gap."
+        "Built the autonomous-driving software-in-the-loop (SIL) pipeline in CARLA 0.9.16 and Unreal Engine 4.26 (C++/Python), with LiDAR, camera and GNSS sensor models and vehicle dynamics. It cut on-site vehicle test days by 70%.",
+        "Built a hardware-in-the-loop (HIL) bench that streams simulated sensor data to the vehicle computer as Ethernet/UDP packets in the sensor drivers' native formats, so the unmodified onboard stack runs against the simulator.",
+        "Built a GUI scenario builder on CARLA ScenarioRunner so engineers create automated regression scenarios visually instead of coding each one.",
+        "Built data pipelines that import UAV-captured dense point clouds into CARLA maps.",
+        "Adapted NVIDIA Cosmos-Drive-Dreams to generate synthetic perception training data from CARLA scenes."
       ],
-      "company": "Micropolis, Dubai, UAE",
+      "company": "Micropolis, Dubai, UAE (remote)",
       "logo": "https://i.postimg.cc/tgCrkwr6/28b2acc032a8494f9b704dbca422ae69.png"
     },
     {
@@ -54,11 +63,11 @@
       "date": "Dec 2024 – Apr 2026",
       "side": "right",
       "details": [
-        "Delivered the ROS 2 / Nav2 navigation stack for the company's mobile robot, combining cuVSLAM visual odometry with RTAB-Map occupancy-grid mapping. Localisation error stayed within 0.17 m over a ~1 km run.",
-        "Designed the Model Predictive Controller (MPC) for the four-wheel independent-steering robot.",
+        "Sole engineer on the mobile robot's ROS 2 / Nav2 navigation stack: fused cuVSLAM visual odometry through an Extended Kalman Filter (EKF) and built RTAB-Map occupancy-grid maps. Max localisation error was 0.17 m against simulator ground truth over a ~1 km run.",
+        "Designed and implemented in C++ a linear Model Predictive Controller (MPC) on a kinematic model of the four-wheel independent-steering (4WIS) robot, solved with OSQP and validated in simulation.",
+        "Wrote the platform's technical roadmap and development plan.",
         "Set up SIL benchmarks in Gazebo and NVIDIA Isaac Sim, which cut hardware test cycles by 40%.",
-        "Packaged the robot software in Docker, so setting up a new machine took 75% less time and every deployment came out the same.",
-        "Wrote the platform's technical roadmap and development plan."
+        "Packaged the robot software in Docker, cutting new-machine setup time by 75% and making deployments reproducible."
       ],
       "company": "Dakahlia Group, Cairo, Egypt",
       "logo": "https://i.postimg.cc/NF7SzNNc/images.png"
@@ -82,7 +91,7 @@
       "date": "Expected Jun 2027",
       "side": "right",
       "details": [
-        "Research on on-track tire identification and adaptive nonlinear MPC."
+        "Research on on-track tire identification and adaptive nonlinear MPC, studied alongside full-time work."
       ],
       "institution": "Ain Shams University, Cairo",
       "logo": ""
@@ -116,89 +125,248 @@
       "category": "Programming",
       "icon": "fas fa-code",
       "items": [
-        { "name": "C++", "icon": "" },
-        { "name": "Python", "icon": "" },
-        { "name": "C", "icon": "" },
-        { "name": "Lua", "icon": "" }
+        {
+          "name": "C++",
+          "icon": ""
+        },
+        {
+          "name": "Python",
+          "icon": ""
+        },
+        {
+          "name": "C",
+          "icon": ""
+        }
       ]
     },
     {
       "category": "Robotics software",
       "icon": "fas fa-robot",
       "items": [
-        { "name": "ROS 2", "icon": "" },
-        { "name": "ROS 1", "icon": "" },
-        { "name": "Nav2", "icon": "" },
-        { "name": "MoveIt 2", "icon": "" },
-        { "name": "RTAB-Map", "icon": "" },
-        { "name": "NVIDIA cuVSLAM", "icon": "" }
+        {
+          "name": "ROS 2",
+          "icon": ""
+        },
+        {
+          "name": "ROS 1",
+          "icon": ""
+        },
+        {
+          "name": "Nav2",
+          "icon": ""
+        },
+        {
+          "name": "MoveIt 2",
+          "icon": ""
+        },
+        {
+          "name": "RTAB-Map",
+          "icon": ""
+        },
+        {
+          "name": "NVIDIA cuVSLAM",
+          "icon": ""
+        }
       ]
     },
     {
       "category": "Localization & mapping",
       "icon": "fas fa-map",
       "items": [
-        { "name": "SLAM", "icon": "" },
-        { "name": "Visual odometry", "icon": "" },
-        { "name": "Multi-sensor fusion", "icon": "" },
-        { "name": "Extended Kalman Filter (EKF)", "icon": "" },
-        { "name": "A* path planning", "icon": "" }
+        {
+          "name": "SLAM",
+          "icon": ""
+        },
+        {
+          "name": "Visual odometry",
+          "icon": ""
+        },
+        {
+          "name": "Multi-sensor fusion",
+          "icon": ""
+        },
+        {
+          "name": "Extended Kalman Filter (EKF)",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "category": "Planning",
+      "icon": "fas fa-route",
+      "items": [
+        {
+          "name": "Path planning (A*, Nav2)",
+          "icon": ""
+        },
+        {
+          "name": "Motion planning (MoveIt 2)",
+          "icon": ""
+        },
+        {
+          "name": "Trajectory tracking",
+          "icon": ""
+        }
       ]
     },
     {
       "category": "Control",
       "icon": "fas fa-sliders",
       "items": [
-        { "name": "MPC and nonlinear MPC", "icon": "" },
-        { "name": "LQR", "icon": "" },
-        { "name": "Pure Pursuit", "icon": "" },
-        { "name": "Stanley", "icon": "" },
-        { "name": "PID", "icon": "" },
-        { "name": "System identification", "icon": "" },
-        { "name": "Vehicle and tire dynamics", "icon": "" }
+        {
+          "name": "Linear MPC",
+          "icon": ""
+        },
+        {
+          "name": "Nonlinear MPC",
+          "icon": ""
+        },
+        {
+          "name": "OSQP",
+          "icon": ""
+        },
+        {
+          "name": "LQR",
+          "icon": ""
+        },
+        {
+          "name": "Pure Pursuit",
+          "icon": ""
+        },
+        {
+          "name": "Stanley",
+          "icon": ""
+        },
+        {
+          "name": "PID",
+          "icon": ""
+        },
+        {
+          "name": "System identification",
+          "icon": ""
+        },
+        {
+          "name": "Vehicle and tire dynamics",
+          "icon": ""
+        }
       ]
     },
     {
       "category": "Perception",
       "icon": "fas fa-eye",
       "items": [
-        { "name": "YOLOv5", "icon": "" },
-        { "name": "Depth cameras", "icon": "" },
-        { "name": "LiDAR", "icon": "" },
-        { "name": "Camera and GNSS sensor modelling", "icon": "" },
-        { "name": "Synthetic data generation (NVIDIA Cosmos)", "icon": "" }
+        {
+          "name": "YOLOv5",
+          "icon": ""
+        },
+        {
+          "name": "Depth cameras",
+          "icon": ""
+        },
+        {
+          "name": "LiDAR",
+          "icon": ""
+        },
+        {
+          "name": "Point clouds",
+          "icon": ""
+        },
+        {
+          "name": "Camera and GNSS sensor modelling",
+          "icon": ""
+        },
+        {
+          "name": "Synthetic data generation (NVIDIA Cosmos)",
+          "icon": ""
+        }
       ]
     },
     {
       "category": "Simulation & testing",
       "icon": "fas fa-cubes",
       "items": [
-        { "name": "CARLA", "icon": "" },
-        { "name": "ScenarioRunner", "icon": "" },
-        { "name": "Unreal Engine", "icon": "" },
-        { "name": "NVIDIA Isaac Sim", "icon": "" },
-        { "name": "Gazebo (Classic, Harmonic)", "icon": "" },
-        { "name": "CoppeliaSim", "icon": "" },
-        { "name": "Webots", "icon": "" },
-        { "name": "Software-in-the-loop (SIL)", "icon": "" },
-        { "name": "Hardware-in-the-loop (HIL)", "icon": "" }
+        {
+          "name": "CARLA",
+          "icon": ""
+        },
+        {
+          "name": "ScenarioRunner",
+          "icon": ""
+        },
+        {
+          "name": "Unreal Engine",
+          "icon": ""
+        },
+        {
+          "name": "NVIDIA Isaac Sim",
+          "icon": ""
+        },
+        {
+          "name": "Gazebo (Classic, Harmonic)",
+          "icon": ""
+        },
+        {
+          "name": "CoppeliaSim",
+          "icon": ""
+        },
+        {
+          "name": "Software-in-the-loop (SIL)",
+          "icon": ""
+        },
+        {
+          "name": "Hardware-in-the-loop (HIL)",
+          "icon": ""
+        },
+        {
+          "name": "Automated scenario and regression testing",
+          "icon": ""
+        }
       ]
     },
     {
       "category": "Engineering tools",
       "icon": "fas fa-screwdriver-wrench",
       "items": [
-        { "name": "Linux", "icon": "" },
-        { "name": "Git", "icon": "" },
-        { "name": "Docker", "icon": "" },
-        { "name": "CMake", "icon": "" },
-        { "name": "CI/CD", "icon": "" },
-        { "name": "CAN bus", "icon": "" },
-        { "name": "TCP/UDP", "icon": "" },
-        { "name": "PLC integration", "icon": "" },
-        { "name": "MATLAB/Simulink", "icon": "" },
-        { "name": "Autodesk Inventor", "icon": "" },
-        { "name": "Blender", "icon": "" }
+        {
+          "name": "Linux",
+          "icon": ""
+        },
+        {
+          "name": "Git",
+          "icon": ""
+        },
+        {
+          "name": "Docker",
+          "icon": ""
+        },
+        {
+          "name": "CMake",
+          "icon": ""
+        },
+        {
+          "name": "CI/CD",
+          "icon": ""
+        },
+        {
+          "name": "CAN bus",
+          "icon": ""
+        },
+        {
+          "name": "Ethernet",
+          "icon": ""
+        },
+        {
+          "name": "TCP/UDP",
+          "icon": ""
+        },
+        {
+          "name": "PLC integration",
+          "icon": ""
+        },
+        {
+          "name": "MATLAB/Simulink",
+          "icon": ""
+        }
       ]
     }
   ],
@@ -221,14 +389,14 @@
       "id": "on-track-nmpc",
       "title": "On-Track System Identification & Adaptive Nonlinear MPC",
       "summary": "Estimates Pacejka tire coefficients on the track with no prior vehicle data, then hands over to nonlinear MPC.",
-      "description": "Research project on identifying vehicle and tire parameters while driving, and using them in an adaptive nonlinear model predictive controller.",
+      "description": "M.Sc. research, run in CARLA: identifying tire parameters while driving, and using them in an adaptive nonlinear model predictive controller.",
       "image": "",
       "link": "",
       "linkText": "",
       "details": [
-        "Built a pipeline that estimates Pacejka Magic Formula tire coefficients on the track, starting with no prior vehicle data.",
-        "Wrote a supervisory controller: the car first drives on Pure Pursuit to gather excitation data, then switches to nonlinear MPC once the parameters are known.",
-        "Drove stably on a low-friction surface (µ = 0.35) at up to 100 km/h."
+        "Built a pipeline that estimates Pacejka Magic Formula tire coefficients online while driving on the track, starting with no prior vehicle data.",
+        "Built a supervisory controller: the car first drives on Pure Pursuit to gather excitation data, then switches to nonlinear MPC once the parameters are known.",
+        "Achieved stable driving in CARLA on a low-friction surface (µ = 0.35) at up to 100 km/h."
       ]
     },
     {
@@ -249,14 +417,14 @@
     {
       "id": "path-tracking-benchmark",
       "title": "Path-Tracking Controller Benchmark",
-      "summary": "Pure Pursuit, Stanley and MPC path tracking, compared in CARLA through ROS 2.",
+      "summary": "Pure Pursuit, Stanley and MPC path tracking, compared in CARLA through ROS 2. MPC tracked closest.",
       "description": "Implemented three path-tracking controllers in Python and compared how each one follows the same track in CARLA.",
       "image": "https://i.postimg.cc/Qx7qg66c/image.png",
       "link": "https://github.com/ebrahimabdelghfar/Control-surveys",
       "linkText": "View on GitHub",
       "details": [
         "Implemented Pure Pursuit, Stanley and MPC path tracking.",
-        "Ran every controller in CARLA through ROS 2 and compared tracking performance.",
+        "Ran every controller in CARLA through ROS 2 and compared tracking error; MPC gave the lowest.",
         "Written in Python."
       ]
     },
