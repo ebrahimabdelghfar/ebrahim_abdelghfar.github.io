@@ -390,9 +390,9 @@
       "title": "On-Track System Identification & Adaptive Nonlinear MPC",
       "summary": "Estimates Pacejka tire coefficients on the track with no prior vehicle data, then hands over to nonlinear MPC.",
       "description": "M.Sc. research, run in CARLA: identifying tire parameters while driving, and using them in an adaptive nonlinear model predictive controller.",
-      "image": "",
-      "link": "",
-      "linkText": "",
+      "image": "https://ibb.co/Mxd78SyY",
+      "link": "https://github.com/ebrahimabdelghfar/SIGMA-Supervised-Identification-and-Grip-aware-MPC-Adaptation",
+      "linkText": "View on GitHub",
       "details": [
         "Built a pipeline that estimates Pacejka Magic Formula tire coefficients online while driving on the track, starting with no prior vehicle data.",
         "Built a supervisory controller: the car first drives on Pure Pursuit to gather excitation data, then switches to nonlinear MPC once the parameters are known.",
@@ -435,7 +435,7 @@
       "description": "MATLAB/Simulink and Autodesk Inventor project, from mechanical design to a balanced pendulum on real hardware.",
       "image": "",
       "link": "",
-      "linkText": "",
+      "linkText": "View on GitHub",
       "details": [
         "Designed the mechanism in Autodesk Inventor.",
         "Derived a state-space model from the nonlinear dynamics.",
