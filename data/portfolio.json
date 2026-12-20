@@ -390,7 +390,7 @@
       "title": "On-Track System Identification & Adaptive Nonlinear MPC",
       "summary": "Estimates Pacejka tire coefficients on the track with no prior vehicle data, then hands over to nonlinear MPC.",
       "description": "M.Sc. research, run in CARLA: identifying tire parameters while driving, and using them in an adaptive nonlinear model predictive controller.",
-      "image": "https://ibb.co/Mxd78SyY",
+      "image": "https://ibb.co/49w8NHM",
       "link": "https://github.com/ebrahimabdelghfar/SIGMA-Supervised-Identification-and-Grip-aware-MPC-Adaptation",
       "linkText": "View on GitHub",
       "details": [
