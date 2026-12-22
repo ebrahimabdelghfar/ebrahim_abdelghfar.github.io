@@ -16,13 +16,13 @@
       },
       {
         "number": "100 km/h",
-        "label": "stable nonlinear MPC driving on a µ = 0.35 surface"
+        "label": "stable LTV-MPC driving on a µ = 0.35 surface"
       }
     ],
     "typewriterTexts": [
       "Robotics Software Engineer",
       "Robotics Simulation Engineer",
-      "M.Sc. researcher in adaptive nonlinear MPC"
+      "M.Sc. researcher in adaptive LTV-MPC"
     ],
     "resumeURL": "assets/Ebrahim_Abdelghfar_Ebrahim_CV.pdf",
     "socialLinks": [
@@ -91,7 +91,7 @@
       "date": "Expected Jun 2027",
       "side": "right",
       "details": [
-        "Research on on-track tire identification and adaptive nonlinear MPC, studied alongside full-time work."
+        "Research on on-track tire identification and adaptive LTV-MPC, studied alongside full-time work."
       ],
       "institution": "Ain Shams University, Cairo",
       "logo": ""
@@ -387,15 +387,15 @@
     },
     {
       "id": "on-track-nmpc",
-      "title": "On-Track System Identification & Adaptive Nonlinear MPC",
-      "summary": "Estimates Pacejka tire coefficients on the track with no prior vehicle data, then hands over to nonlinear MPC.",
-      "description": "M.Sc. research, run in CARLA: identifying tire parameters while driving, and using them in an adaptive nonlinear model predictive controller.",
-      "image": "https://ibb.co/49w8NHM",
+      "title": "SIGMA: On-Track System Identification & Adaptive LTV-MPC",
+      "summary": "Estimates Pacejka tire coefficients on the track with no prior vehicle data, then hands over to a grip-aware LTV-MPC.",
+      "description": "M.Sc. research, run in CARLA: identifying tire parameters while driving, and using them in an adaptive linear time-varying model predictive controller (LTV-MPC).",
+      "image": "assets/sigma_intro.webp",
       "link": "https://github.com/ebrahimabdelghfar/SIGMA-Supervised-Identification-and-Grip-aware-MPC-Adaptation",
       "linkText": "View on GitHub",
       "details": [
         "Built a pipeline that estimates Pacejka Magic Formula tire coefficients online while driving on the track, starting with no prior vehicle data.",
-        "Built a supervisory controller: the car first drives on Pure Pursuit to gather excitation data, then switches to nonlinear MPC once the parameters are known.",
+        "Built a supervisory controller: the car first drives on Pure Pursuit to gather excitation data, then switches to LTV-MPC once the parameters are known.",
         "Achieved stable driving in CARLA on a low-friction surface (µ = 0.35) at up to 100 km/h."
       ]
     },
